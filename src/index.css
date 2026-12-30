@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --ivory: #f6f2ea;
+  --linen: #eae3d5;
+  --charcoal: #181715;
+  --terracotta: #b85d3e;
+  --bronze: #9b856e;
+  --stone: #6f685f;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--ivory);
+  color: var(--charcoal);
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--ivory);
+  color: var(--charcoal);
+  overflow-x: clip;
+}
+
+.font-serif-display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-sans-ui {
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Handwriting / calligraphic reveal mask for the hero italic word */
+.forme-script-reveal {
+  -webkit-mask-image: linear-gradient(90deg, #000 var(--w, 0%), transparent calc(var(--w, 0%) + 8%));
+  mask-image: linear-gradient(90deg, #000 var(--w, 0%), transparent calc(var(--w, 0%) + 8%));
+}
+
+/* Organic architectural arch mask for hero & portfolio imagery */
+.arch-mask {
+  border-radius: 9999px 9999px 16px 16px;
+}
+
+.organic-reveal-img {
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .organic-reveal-img {
+  transform: scale(1.045);
+}
+
+/* Manifesto line rise */
+.manifesto-line-wrap {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.manifesto-line-inner {
+  display: block;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .organic-reveal-img {
+    transition: none;
+  }
+  .forme-script-reveal {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
